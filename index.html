@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DuLLu Online Service — WhatsApp Creator</title>
+  <style>
+    body{font-family:"Noto Nastaliq Urdu","Tahoma",sans-serif;background:#f7f7f9;margin:0;padding:20px;color:#111}
+    .wrap{max-width:800px;margin:20px auto;background:#fff;padding:20px;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.06)}
+    h1{margin:0 0 10px;font-size:22px}
+    p.small{color:#666;margin-top:4px}
+    .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+    label{display:block;margin-bottom:6px;font-weight:700}
+    input[type="text"], textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #ddd;font-size:15px}
+    textarea{min-height:100px;resize:vertical}
+    .btn{padding:10px 14px;border-radius:8px;text-decoration:none;font-weight:700;cursor:pointer;border:none}
+    .btn-green{background:#25D366;color:#fff}
+    .btn-blue{background:#0a84ff;color:#fff}
+    .contact-card{background:#f3f6fb;padding:10px;border-radius:8px;margin-top:14px;border-radius:8px}
+    .note{font-size:13px;color:#555;margin-top:12px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>DuLLu Online Service — WhatsApp نام/میسج کریئیٹر</h1>
+    <p class="small">اپنا نام اور پیغام لکھیں اور سیدھا WhatsApp پر بھیجیں (+994400980430 پر)۔</p>
+
+    <div class="row">
+      <div style="flex:1;min-width:220px">
+        <label>آپ کا نام</label>
+        <input id="userName" type="text" placeholder="مثلاً: Ramzan DuLLu" value="Ramzan DuLLu">
+      </div>
+
+      <div style="flex:1;min-width:220px">
+        <label>پیغام</label>
+        <textarea id="userMsg" placeholder="مثلاً: Assalamualaikum, mujhe aapki service chahiye."></textarea>
+      </div>
+    </div>
+
+    <div style="margin-top:12px">
+      <button class="btn btn-green" id="openBtn">Open WhatsApp</button>
+    </div>
+
+    <div class="note">
+      یہ بٹن سیدھا WhatsApp پر آپ کے منتخب پیغام کے ساتھ کھول دے گا۔
+    </div>
+
+    <hr style="margin-top:18px;border:none;border-top:1px solid #eee">
+
+    <h3>فوری رابطہ</h3>
+    <div class="contact-card">
+      <div><strong>📱 +994400980430</strong></div>
+      <div style="margin-top:8px">
+        <a class="btn btn-blue" href="https://wa.me/994400980430" target="_blank">Open WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function urlEncodeText(t){return encodeURIComponent(t).replace(/%20/g,'+');}
+    document.getElementById('openBtn').addEventListener('click', function(){
+      const name = document.getElementById('userName').value.trim();
+      const msgField = document.getElementById('userMsg').value.trim();
+      const num = "994400980430";
+
+      let message = '';
+      if(name) message += name + ' - ';
+      if(msgField) message += msgField;
+      if(!message) message = 'Assalamualaikum';
+
+      const waUrl = 'https://wa.me/' + num + '?text=' + urlEncodeText(message);
+      window.open(waUrl, '_blank');
+    });
+  </script>
+</body>
+</html>
